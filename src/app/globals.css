@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette (docs/YOOS Brand Snapshot.pdf — Page 6) */
+  --color-tidal: #E8F9A2;
+  --color-mulberry: #5F0032;
+  --color-lavender: #EAA2E5;
+  --color-gallery: #EFEFEF;
+
+  /* Tonal Extensions */
+  --color-deep-mulberry: #3D0020;
+  --color-soft-tidal: #F4FCD6;
+  --color-soft-lavender: #F6D3F3;
+
+  /* Utility Neutrals */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Semantic Mappings */
+  --bg-primary: var(--color-tidal);
+  --bg-neutral: var(--color-gallery);
+  --bg-dark: var(--color-mulberry);
+  --bg-accent: var(--color-lavender);
+
+  --text-primary: var(--color-mulberry);
+  --text-secondary: #5B3348;
+  --text-on-dark: var(--color-gallery);
+  --text-on-dark-accent: var(--color-tidal);
+
+  --border-subtle: rgba(95, 0, 50, 0.14);
+  --border-strong: var(--color-mulberry);
+}
+
+@theme inline {
+  --color-tidal: #E8F9A2;
+  --color-soft-tidal: #F4FCD6;
+  --color-mulberry: #5F0032;
+  --color-deep-mulberry: #3D0020;
+  --color-lavender: #EAA2E5;
+  --color-soft-lavender: #F6D3F3;
+  --color-gallery: #EFEFEF;
+  --color-ink-muted: #5B3348;
+
+  --font-display: var(--font-archivo-black), "Archivo Black", Impact, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-gallery);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-gallery);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tactile flat extrusion shadow echoing the Primary Wordmark */
+.yoos-extrude {
+  box-shadow: 0 4px 0 var(--color-mulberry);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.yoos-extrude:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-mulberry);
+}
+
+.yoos-extrude:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--color-mulberry);
+}
+
+.yoos-extrude-deep {
+  box-shadow: 0 4px 0 var(--color-deep-mulberry);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.yoos-extrude-deep:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-deep-mulberry);
+}
+
+.yoos-extrude-deep:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--color-deep-mulberry);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
